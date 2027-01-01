@@ -44,7 +44,12 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL used by `await page.goto('/')` */
-    baseURL: process.env.BASE_URL ?? 'https://playwright.dev',
+    baseURL: process.env.BASE_URL ?? 'https://qauto.forstudy.space',
+    /* Basic auth of the site under test */
+    httpCredentials: {
+      username: process.env.HTTP_USERNAME ?? 'guest',
+      password: process.env.HTTP_PASSWORD ?? 'welcome2qauto',
+    },
 
     /* Run headless by default; set HEADED=true in .env to see the browser */
     headless: process.env.HEADED !== 'true',
